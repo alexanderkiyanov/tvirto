@@ -1,56 +1,105 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tvirto — cargo on the way</title>
-  <meta name="description" content="Tvirto connects people who need to move something with drivers already going that way in Georgia.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tvirto — cargo on the way</title>
+<meta name="description" content="Tvirto connects people who need to move something with drivers already going that way in Georgia.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <header>
-    <strong class="logo">Tvirto</strong>
-    <!-- Language switcher: languages are listed in i18n/languages.json -->
-    <select id="lang" aria-label="Language"></select>
-  </header>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="word" href="./"><span class="mark" aria-hidden="true"></span>tvirto</a>
+    <nav>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#safety" data-i18n="nav_safety">Safety</a>
+      <select id="lang" aria-label="Language" hidden></select>
+      <a class="btn btn-main" href="https://t.me/tvirtobot" data-i18n="nav_open">Open in Telegram</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="hero_title">Your cargo, on a driver's way</h1>
-      <p data-i18n="hero_text">Tvirto connects people who need to move something with drivers who are already going that way in Georgia.</p>
-      <a class="cta" id="bot-link" href="https://t.me/tvirtobot" data-i18n="cta">Open @tvirtobot in Telegram</a>
-    </section>
+<main id="main">
+  <section class="hero wrap">
+    <p class="pill"><span class="dot"></span><span data-i18n="pill">Georgia · Telegram bot · free for clients</span></p>
+    <h1><span class="h-a" data-i18n="h1_a">Someone is already driving there.</span><br><span class="h-b" data-i18n="h1_b">Your cargo can ride along.</span></h1>
+    <p class="lead" data-i18n="lead">Tvirto matches what you need to move with drivers who are already on that road — a sofa from Tbilisi to Kutaisi, boxes to Batumi, a fridge across town.</p>
+    <p class="cta">
+      <a class="btn btn-main btn-lg" href="https://t.me/tvirtobot" data-i18n="cta">Send cargo in @tvirtobot</a>
+      <a class="btn btn-lg" href="#carriers" data-i18n="cta_carrier">I'm a driver</a>
+    </p>
+  </section>
 
-    <section>
-      <h2 data-i18n="how_title">How it works</h2>
-      <ol>
-        <li data-i18n="how_1">Tell the bot what to move and mark the areas on the map.</li>
-        <li data-i18n="how_2">Verified carriers driving that way send you their prices.</li>
-        <li data-i18n="how_3">You pick one — only then you both get each other's contacts.</li>
-      </ol>
-    </section>
+  <section class="wrap panel" aria-labelledby="fig-title">
+    <div class="panel-head"><span id="fig-title" data-i18n="fig_title">FIG. 1 · HOW A MATCH WORKS</span><span data-i18n="fig_note">pickup and drop-off are areas, not addresses</span></div>
+    <figure class="fig">
+      <svg class="diagram" viewBox="0 0 900 300" role="img" aria-labelledby="d-t d-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="d-t">Carrier route and a matching request</title>
+        <desc id="d-d">A carrier drives from Tbilisi to Batumi through Kutaisi. A request with a pickup area near Tbilisi and a drop-off area near Kutaisi lies along that route, so the carrier is notified.</desc>
+        <path class="d-sea" d="M0 40 C 40 90, 30 200, 0 260 Z"/>
+        <text class="d-label" x="14" y="30">BLACK SEA</text>
+        <path class="d-road" d="M 70 205 C 150 170, 230 120, 320 120 S 470 170, 560 160 S 720 120, 820 150"/>
+        <path class="d-trip" d="M 70 205 C 150 170, 230 120, 320 120 S 470 170, 560 160 S 720 120, 820 150"/>
+        <circle class="d-city" cx="70" cy="205" r="5"/><text class="d-t" x="70" y="236" text-anchor="middle">Batumi</text>
+        <circle class="d-city" cx="320" cy="120" r="5"/><text class="d-t" x="320" y="100" text-anchor="middle">Kutaisi</text>
+        <circle class="d-city" cx="820" cy="150" r="5"/><text class="d-t" x="820" y="182" text-anchor="middle">Tbilisi</text>
+        <circle class="d-area d-from" cx="760" cy="140" r="34"/>
+        <circle class="d-area d-to" cx="350" cy="128" r="26"/>
+        <text class="d-tag d-tag-from" x="760" y="88" text-anchor="middle">PICKUP ±3 KM</text>
+        <text class="d-tag d-tag-to" x="372" y="190" text-anchor="middle">DROP-OFF ±2 KM</text>
+        <g class="d-truck" transform="translate(600 150)"><rect x="-16" y="-10" width="22" height="16" rx="2"/><rect x="6" y="-5" width="10" height="11" rx="2"/><circle cx="-9" cy="8" r="3"/><circle cx="10" cy="8" r="3"/></g>
+        <text class="d-label" x="600" y="128" text-anchor="middle">CARRIER TRIP · DEC 5</text>
+        <text class="d-small" x="450" y="270" text-anchor="middle">Both areas lie along the trip, in the right order and on matching dates → the driver gets the request and can send a price.</text>
+      </svg>
+    </figure>
+  </section>
 
-    <section class="trust">
-      <h2 data-i18n="trust_title">Safety</h2>
-      <ul>
-        <li data-i18n="trust_1">Tvirto is free for clients and never takes money for transport.</li>
-        <li data-i18n="trust_2">We never ask for prepayment, card details or login codes. Anyone who does is not us.</li>
-        <li data-i18n="trust_3">Our only official bot is @tvirtobot. Check the username before you write.</li>
-        <li data-i18n="trust_4">Carriers join by invitation and are approved manually.</li>
-      </ul>
-    </section>
+  <section class="wrap" id="how">
+    <p class="eyebrow" data-i18n="how_eyebrow">How it works</p>
+    <div class="grid">
+      <div class="feat"><p class="num">01</p><h3 data-i18n="how_1_t">Describe it with buttons</h3><p data-i18n="how_1">Pick the item from a list, mark pickup and drop-off areas on the map, choose dates. No forms, no typing addresses.</p></div>
+      <div class="feat"><p class="num">02</p><h3 data-i18n="how_2_t">Drivers on that road reply</h3><p data-i18n="how_2">Verified carriers whose trips pass your areas get the request and send their price and date.</p></div>
+      <div class="feat"><p class="num">03</p><h3 data-i18n="how_3_t">You choose, then you talk</h3><p data-i18n="how_3">Accept the offer you like. Only then do you and the driver get each other's Telegram contact.</p></div>
+    </div>
+  </section>
 
-    <section>
-      <h2 data-i18n="who_title">Who we are</h2>
-      <!-- TODO: owner's Georgian individual entrepreneur details (name, ID) and public contact. -->
-      <p data-i18n="who_text">Tvirto is operated by an individual entrepreneur registered in Georgia.</p>
-      <p id="legal"></p>
-    </section>
-  </main>
+  <section class="wrap two" id="safety">
+    <div>
+      <p class="eyebrow" data-i18n="safety_eyebrow">Safety</p>
+      <h2 data-i18n="safety_title">We never ask you for money.</h2>
+      <p data-i18n="safety_lead">Tvirto is a bulletin board between you and the driver. We don't take payment for transport, so any request for prepayment "from Tvirto" is a scam.</p>
+    </div>
+    <ul class="checks">
+      <li data-i18n="trust_1">Free for clients. No card, no prepayment, no login codes — ever.</li>
+      <li data-i18n="trust_2">The only official bot is @tvirtobot. Check the username before you write.</li>
+      <li data-i18n="trust_3">Carriers join by personal invitation and are approved manually.</li>
+      <li data-i18n="trust_4">No phone number required. Contacts open only after you accept an offer.</li>
+    </ul>
+  </section>
 
-  <footer>
-    <a href="privacy.html" data-i18n="privacy">Privacy policy</a>
-  </footer>
-  <script src="i18n.js"></script>
+  <section class="wrap two" id="carriers">
+    <div>
+      <p class="eyebrow" data-i18n="carriers_eyebrow">For drivers</p>
+      <h2 data-i18n="carriers_title">Earn on the road you already drive.</h2>
+    </div>
+    <div>
+      <p data-i18n="carriers_text">Tell the bot your trip — "Tbilisi → Batumi, Friday, 2 m³ free" — and get requests that fit it. Free at launch. Carriers join by invitation while we grow.</p>
+      <p><a class="btn" href="https://t.me/tvirtobot" data-i18n="carriers_cta">Ask for an invite</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <!-- TODO: owner's Georgian individual entrepreneur details (name, ID) and public contact. -->
+  <p data-i18n="who_text">Tvirto is operated by an individual entrepreneur registered in Georgia.</p>
+  <p><a href="privacy.html" data-i18n="privacy">Privacy policy</a> · Map data © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+</footer>
+<script src="i18n.js?v=2"></script>
 </body>
 </html>

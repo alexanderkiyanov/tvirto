@@ -37,10 +37,10 @@ services:
   osrm:
     image: ghcr.io/project-osrm/osrm-backend:v5.27.1
     # Exposed (route only) to the map via Caddy, so keep request sizes small.
-    # (--max-trip-size 1 / --max-alternatives 0 make osrm-routed exit; /trip is not exposed.)
+    # Only /route is exposed. Limits for table/match/trip/alternatives make v5.27.1 exit
+    # (tested on the server), so they are left at defaults.
     command: ["osrm-routed", "--algorithm", "mld", "--max-viaroute-size", "10",
-              "--max-table-size", "1", "--max-matching-size", "1", "--max-nearest-size", "1",
-              "/data/georgia-latest.osrm"]
+              "--max-nearest-size", "1", "/data/georgia-latest.osrm"]
     volumes:
       - ./data/osrm:/data:ro      # unpacked from the geodata workflow artifact
     restart: unless-stopped

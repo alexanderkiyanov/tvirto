@@ -10,7 +10,7 @@
 <meta name="description" content="Plan a delivery in Georgia and send it to drivers already on that road. Free for clients, in Telegram.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/vendor/maplibre-gl.css">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 <script src="/theme.js?v=1"></script>
 </head>
 <body>
@@ -44,7 +44,19 @@
     </div>
 
     <div class="tabpane" data-pane="send">
+      <p class="free"><span class="free-badge" data-i18n="free_badge">Free for clients</span><span data-i18n="free_text">You pay only the driver. No fees, no prepayment.</span></p>
       <h1 data-i18n="h1">Where does it need to go?</h1>
+
+      <div class="modes" role="radiogroup" aria-label="How to send">
+        <button type="button" class="mode" role="radio" aria-checked="true" data-mode="backload">
+          <span class="mode-t"><b data-i18n="m_back_t">Backload</b><span class="save" data-i18n="m_back_tag">cheaper</span></span>
+          <small data-i18n="m_back">Share the vehicle with other cargo going the same way.</small>
+        </button>
+        <button type="button" class="mode" role="radio" aria-checked="false" data-mode="dedicated">
+          <span class="mode-t"><b data-i18n="m_ded_t">Dedicated vehicle</b></span>
+          <small data-i18n="m_ded">Only your cargo, on your schedule.</small>
+        </button>
+      </div>
 
       <div class="route">
         <label class="stop">
@@ -73,20 +85,20 @@
       <h2 data-i18n="vehicle_title">Vehicle type</h2>
       <div class="vehicles" role="radiogroup" aria-label="Vehicle type">
         <button type="button" class="veh" role="radio" aria-checked="false" data-v="trunk">
-          <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 24h52M10 24v-6l8-8h22l10 8h6v6" /><circle cx="18" cy="25" r="4"/><circle cx="46" cy="25" r="4"/></svg>
-          <b data-i18n="v_trunk">Car trunk</b><small data-i18n="v_trunk_s">Boxes, a bike, a TV</small>
+          <svg viewBox="0 0 120 56" aria-hidden="true"><path class="v-body" d="M8 44V35q1-5 6-6l18-2 12-10q3-2 8-2h24q5 0 8 3l10 9 14 2q5 1 5 6v9Z"/><path class="v-glass" d="M47 19h15v8H39Z"/><path class="v-glass" d="M66 19h14q2 0 4 2l6 6H66Z"/><circle class="v-wheel" cx="30" cy="44" r="8"/><circle class="v-hub" cx="30" cy="44" r="3"/><circle class="v-wheel" cx="92" cy="44" r="8"/><circle class="v-hub" cx="92" cy="44" r="3"/><path class="v-ground" d="M4 52h112"/></svg>
+          <b data-i18n="v_trunk">Car trunk</b><small data-i18n="v_trunk_s">≈0.4 m³ · boxes, a bike, a TV</small>
         </button>
         <button type="button" class="veh" role="radio" aria-checked="true" data-v="minivan">
-          <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 24h52M8 24V10h34l12 8h4v6M42 10v8" /><circle cx="18" cy="25" r="4"/><circle cx="46" cy="25" r="4"/></svg>
-          <b data-i18n="v_minivan">Minivan</b><small data-i18n="v_minivan_s">Armchair, washing machine</small>
+          <svg viewBox="0 0 120 56" aria-hidden="true"><path class="v-body" d="M8 44V16q0-5 6-5h68q6 0 10 5l12 12 6 2q4 1 4 6v8Z"/><path class="v-glass" d="M14 16h18v12H14ZM36 16h20v12H36ZM60 16h20v12H60Z"/><path class="v-glass" d="M84 16l12 12H84Z"/><path class="v-line" d="M58 31v11"/><circle class="v-wheel" cx="28" cy="44" r="8"/><circle class="v-hub" cx="28" cy="44" r="3"/><circle class="v-wheel" cx="94" cy="44" r="8"/><circle class="v-hub" cx="94" cy="44" r="3"/><path class="v-ground" d="M4 52h112"/></svg>
+          <b data-i18n="v_minivan">Minivan</b><small data-i18n="v_minivan_s">≈2 m³ · armchair, washing machine</small>
         </button>
         <button type="button" class="veh" role="radio" aria-checked="false" data-v="van">
-          <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M4 24h56M6 24V6h36v18M42 12h10l6 7v5" /><circle cx="16" cy="25" r="4"/><circle cx="48" cy="25" r="4"/></svg>
-          <b data-i18n="v_van">Van</b><small data-i18n="v_van_s">Up to ~9 m³ · sofa, fridge</small>
+          <svg viewBox="0 0 120 56" aria-hidden="true"><path class="v-body" d="M6 44V9q0-4 4-4h74q6 0 9 5l11 16 7 3q4 1 4 6v9Z"/><path class="v-glass" d="M86 11l13 16H86Z"/><path class="v-line" d="M80 9v33M44 9v33"/><circle class="v-wheel" cx="26" cy="44" r="8"/><circle class="v-hub" cx="26" cy="44" r="3"/><circle class="v-wheel" cx="96" cy="44" r="8"/><circle class="v-hub" cx="96" cy="44" r="3"/><path class="v-ground" d="M2 52h116"/></svg>
+          <b data-i18n="v_van">Van</b><small data-i18n="v_van_s">up to ≈9 m³ · sofa, fridge</small>
         </button>
         <button type="button" class="veh" role="radio" aria-checked="false" data-v="truck">
-          <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 24h60M3 24V3h40v21M43 10h11l7 8v6" /><circle cx="12" cy="25" r="4"/><circle cx="24" cy="25" r="4"/><circle cx="52" cy="25" r="4"/></svg>
-          <b data-i18n="v_truck">Truck</b><small data-i18n="v_truck_s">Flat move, building materials</small>
+          <svg viewBox="0 0 120 56" aria-hidden="true"><rect class="v-box" x="3" y="3" width="77" height="36" rx="2"/><rect class="v-body" x="3" y="38" width="112" height="5" rx="1"/><path class="v-body" d="M84 43V14q0-3 4-3h12q4 0 6 4l7 13q2 2 2 6v9Z"/><path class="v-glass" d="M89 16h12l6 12H89Z"/><circle class="v-wheel" cx="18" cy="44" r="8"/><circle class="v-hub" cx="18" cy="44" r="3"/><circle class="v-wheel" cx="36" cy="44" r="8"/><circle class="v-hub" cx="36" cy="44" r="3"/><circle class="v-wheel" cx="100" cy="44" r="8"/><circle class="v-hub" cx="100" cy="44" r="3"/><path class="v-ground" d="M1 52h118"/></svg>
+          <b data-i18n="v_truck">Truck</b><small data-i18n="v_truck_s">flat move, building materials</small>
         </button>
       </div>
 
@@ -96,8 +108,6 @@
         <button type="button" class="chip" role="radio" aria-checked="false" data-i18n="when_tomorrow">Tomorrow</button>
         <button type="button" class="chip" role="radio" aria-checked="true" data-i18n="when_week">Within a week</button>
       </div>
-
-      <label class="toggle"><input type="checkbox" id="backload" checked> <span data-i18n="backload">Backload is fine (cheaper): share the vehicle with other cargo</span></label>
 
       <div class="cta-box">
         <a class="cta-wide" href="https://t.me/tvirtobot" data-i18n="cta">Continue in @tvirtobot</a>

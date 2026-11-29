@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tvirto — send cargo in a Telegram chat</title>
+<meta name="description" content="Describe your cargo with buttons in @tvirtobot and get prices from drivers already going that way in Georgia.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="./"><span class="mark" aria-hidden="true">ტ</span>tvirto</a>
+    <nav>
+      <a href="#items" data-i18n="nav_items">What you can send</a>
+      <a href="#safety" data-i18n="nav_safety">Safety</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <select id="lang" aria-label="Language" hidden></select>
+      <a class="btn btn-main" href="https://t.me/tvirtobot" data-i18n="nav_open">Open in Telegram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="tag" data-i18n="tag">Georgia · in Telegram · free for clients</p>
+      <h1 data-i18n="h1">Tap a few buttons. A driver going that way takes it.</h1>
+      <p class="lead" data-i18n="lead">No forms, no phone calls, no phone number. Tell @tvirtobot what to move and where — drivers whose trips pass by send you a price.</p>
+      <div class="roles">
+        <a class="role role-send" href="https://t.me/tvirtobot">
+          <span class="role-ic" aria-hidden="true">📦</span>
+          <span><b data-i18n="send_t">Send cargo</b><small data-i18n="send_s">Free · takes about a minute</small></span>
+        </a>
+        <a class="role role-drive" href="#drivers">
+          <span class="role-ic" aria-hidden="true">🚚</span>
+          <span><b data-i18n="drive_t">I'm a driver</b><small data-i18n="drive_s">By invitation</small></span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="phone-fig">
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="chat-head">
+          <span class="ava">ტ</span>
+          <span><b>tvirto</b><small>@tvirtobot · bot</small></span>
+        </div>
+        <div class="chat" id="chat">
+          <div class="msg me" data-step="1">/start</div>
+          <div class="msg bot" data-step="2">What do you need to move?
+            <div class="kb"><span>🛋 Furniture</span><span>🧊 Appliances</span><span>📦 Moving</span><span>🧱 Building materials</span></div>
+          </div>
+          <div class="msg me" data-step="3">🛋 Furniture</div>
+          <div class="msg bot" data-step="4">Choose the item:
+            <div class="kb"><span>2-seat sofa</span><span class="hit">3-seat sofa</span><span>Armchair</span><span>Wardrobe</span></div>
+          </div>
+          <div class="msg me" data-step="5">3-seat sofa · 1</div>
+          <div class="msg bot map-msg" data-step="6">
+            <svg viewBox="0 0 220 110" class="mini-map"><path class="mm-sea" d="M0 0 C 18 30, 14 80, 0 110 Z"/><path class="mm-road" d="M24 88 C 60 70, 80 40, 110 42 S 170 64, 206 58"/><path class="mm-trip" d="M110 42 C 140 44, 170 64, 196 60"/><circle class="mm-from" cx="196" cy="60" r="11"/><circle class="mm-to" cx="110" cy="42" r="9"/><text x="196" y="86" text-anchor="middle">Tbilisi ±3 km</text><text x="110" y="24" text-anchor="middle">Kutaisi ±2 km</text></svg>
+            Route saved. About 230 km, 3 h 40 min by road.
+          </div>
+          <div class="msg bot" data-step="7">When?
+            <div class="kb"><span>Today</span><span>Tomorrow</span><span class="hit">Within a week</span></div>
+          </div>
+          <div class="msg bot ok" data-step="8">✅ Published. We will send you carriers' offers here.</div>
+          <div class="msg bot offer" data-step="9">
+            <small>New offer</small>
+            <b>Van · Friday · 140 ₾</b>
+            Going Tbilisi → Batumi, 2 m³ free
+            <div class="kb kb-2"><span class="hit">Accept</span><span>Decline</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption data-i18n="phone_caption">Example conversation. The price is set by the driver.</figcaption>
+    </figure>
+  </section>
+
+  <section class="strip">
+    <div class="wrap strip-in">
+      <p data-i18n="f1"><b>0 ₾</b> for clients</p>
+      <p data-i18n="f2"><b>No</b> prepayment</p>
+      <p data-i18n="f3"><b>No</b> phone number</p>
+      <p data-i18n="f4"><b>@tvirtobot</b> is the only official bot</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="items">
+    <h2 data-i18n="items_title">What people send</h2>
+    <p class="sub" data-i18n="items_sub">Pick it from a list — the bot already knows the typical size and weight.</p>
+    <div class="items">
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><path d="M10 44V30a6 6 0 0 1 12 0v4h52v-4a6 6 0 0 1 12 0v14Z"/><path d="M22 34V22a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v12"/><path d="M16 44v6M80 44v6"/></svg>
+        <b data-i18n="i_sofa">Sofa</b><small>Tbilisi → Kutaisi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><rect x="32" y="4" width="32" height="56" rx="4"/><path d="M32 24h32M38 12v6M38 30v10"/></svg>
+        <b data-i18n="i_fridge">Fridge</b><small>Rustavi → Tbilisi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><rect x="28" y="6" width="40" height="52" rx="4"/><path d="M28 18h40"/><circle cx="48" cy="38" r="12"/><circle cx="48" cy="38" r="6"/><path d="M36 12h6"/></svg>
+        <b data-i18n="i_washer">Washing machine</b><small>Batumi, across town</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><path d="M14 30h30v26H14ZM52 30h30v26H52ZM33 6h30v24H33Z"/><path d="M14 38h30M52 38h30M33 14h30"/></svg>
+        <b data-i18n="i_boxes">Moving boxes</b><small>Gori → Tbilisi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><circle cx="22" cy="44" r="14"/><circle cx="74" cy="44" r="14"/><path d="M22 44l14-22h24l14 22M36 22l12 22h-26M60 22l-12 22M32 16h10M58 16h8"/></svg>
+        <b data-i18n="i_bike">Bicycle</b><small>Kutaisi → Batumi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><path d="M14 54h68M18 54V40h60v14M24 40V28h48v12M30 28V16h36v12"/></svg>
+        <b data-i18n="i_building">Building materials</b><small>Zestaponi → Kutaisi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><rect x="22" y="6" width="52" height="40" rx="3"/><path d="M48 46v10M34 58h28"/></svg>
+        <b data-i18n="i_tv">Large TV</b><small>Tbilisi → Telavi</small>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 64" aria-hidden="true"><path d="M12 58V30L48 8l36 22v28Z"/><path d="M38 58V40h20v18"/></svg>
+        <b data-i18n="i_flat">Whole flat move</b><small>Tbilisi → Batumi</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec two" id="safety">
+    <div>
+      <h2 data-i18n="safety_title">Safety first: we never ask for money.</h2>
+      <p class="sub" data-i18n="safety_lead">Tvirto is a board, not a delivery company. We don't take payment for transport, so any prepayment request “from Tvirto” is a scam.</p>
+    </div>
+    <ul class="checks">
+      <li data-i18n="s1">Only @tvirtobot is official — check the username.</li>
+      <li data-i18n="s2">Carriers join by invitation and are approved by hand.</li>
+      <li data-i18n="s3">No phone number, no passwords, no card details.</li>
+      <li data-i18n="s4">Contacts open only after you accept an offer.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="drivers">
+    <div class="drivers">
+      <div>
+        <h2 data-i18n="drivers_title">Driving anyway? Take something along.</h2>
+        <p data-i18n="drivers_text">Post your trip once and get only requests that fit your route and dates. You set the price. Free at launch.</p>
+      </div>
+      <a class="btn btn-main btn-lg" href="https://t.me/tvirtobot" data-i18n="drivers_cta">Ask for an invite</a>
+    </div>
+  </section>
+
+  <section class="wrap sec narrow" id="faq">
+    <h2 data-i18n="faq_title">FAQ</h2>
+    <details><summary data-i18n="q1">How much does it cost?</summary><p data-i18n="a1">Nothing for clients. You pay only the driver, the price you both agree on.</p></details>
+    <details><summary data-i18n="q2">Do I need to type an address?</summary><p data-i18n="a2">No. You mark pickup and drop-off areas on a map; the exact address you share with the driver later.</p></details>
+    <details><summary data-i18n="q3">What if no driver replies?</summary><p data-i18n="a3">The request stays open until your dates pass. You can widen the area or the dates any time.</p></details>
+    <details><summary data-i18n="q4">Where does it work?</summary><p data-i18n="a4">All of Georgia; the main road Tbilisi – Kutaisi – Batumi has the most drivers.</p></details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <!-- TODO: owner's Georgian individual entrepreneur details (name, ID) and public contact. -->
+  <p data-i18n="who_text">Tvirto is operated by an individual entrepreneur registered in Georgia.</p>
+  <p><a href="../../privacy.html" data-i18n="privacy">Privacy policy</a> · <span data-i18n="draft">Draft C</span></p>
+</footer>
+<script src="../../i18n.js?v=2"></script>
+<script src="chat.js?v=1"></script>
+</body>
+</html>

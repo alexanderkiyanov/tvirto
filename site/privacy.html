@@ -1,18 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Tvirto — privacy policy</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="Tvirto connects people who need to move something with drivers already going that way in Georgia. Free for clients.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/theme.js?v=1"></script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="word" href="./"><span class="mark" aria-hidden="true"></span>tvirto</a></div></header>
-<main class="wrap doc">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/"><span class="mono" aria-hidden="true">ტ</span><span>tvirto</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/" data-i18n="nav_order">Send cargo</a>
+      <a href="/how/" data-i18n="nav_how">How it works</a>
+      <a href="/about/" data-i18n="nav_about" aria-current="page">About &amp; safety</a>
+    </nav>
+    <div class="tools">
+      <select id="lang" aria-label="Language" hidden></select>
+      <span class="theme" data-theme-switch></span>
+      <span class="soon-wrap">
+        <button type="button" class="ghost" disabled aria-describedby="soon" data-i18n="login">Log in</button>
+        <button type="button" class="ghost" disabled aria-describedby="soon" data-i18n="signup">Sign up</button>
+        <span class="soon" id="soon" role="note" data-i18n="soon">Coming soon — use Telegram</span>
+      </span>
+      <a class="btn btn-main" href="https://t.me/tvirtobot" data-i18n="nav_open">Open @tvirtobot</a>
+    </div>
+  </div>
+</header>
+<main class="wrap doc" id="main">
   <!-- DRAFT — must be reviewed before launch. -->
   <p class="eyebrow">Draft</p>
   <h1>Privacy policy</h1>
@@ -23,5 +45,16 @@
   <p>We do not sell data and do not use it for advertising. You can ask us to delete your data at any
     time via the bot.</p>
 </main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo logo-s" href="/"><span class="mono" aria-hidden="true">ტ</span><span>tvirto</span></a>
+    <div>
+      <!-- TODO: owner's Georgian individual entrepreneur details (name, ID) and public contact. -->
+      <p data-i18n="who_text">Tvirto is operated by an individual entrepreneur registered in Georgia.</p>
+      <p><a href="/privacy.html" data-i18n="privacy">Privacy policy</a> · <a href="https://t.me/tvirtobot">@tvirtobot</a> · Map data © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+    </div>
+  </div>
+</footer>
+<script src="/i18n.js?v=3"></script>
 </body>
 </html>

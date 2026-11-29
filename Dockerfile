@@ -2,8 +2,9 @@ FROM python:3.12-slim AS build
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir babel==2.16.0 \
- && pip install --no-cache-dir --prefix=/install .
+# App first: runtime deps (incl. Babel) must land in /install, not be "already satisfied".
+RUN pip install --no-cache-dir --prefix=/install . \
+ && pip install --no-cache-dir babel==2.16.0
 COPY locales ./locales
 RUN pybabel compile -d locales -D messages
 

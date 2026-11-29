@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash  # adds -o pipefail: a failing tar in `tar | xz` must fail the step
+
 env:
   OSRM_IMAGE: ghcr.io/project-osrm/osrm-backend:v5.27.1
   PBF_URL: https://download.geofabrik.de/europe/georgia-latest.osm.pbf
@@ -30,6 +34,8 @@ jobs:
           docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-extract -p /opt/car.lua /data/georgia-latest.osm.pbf
           docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-partition /data/georgia-latest.osrm
           docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-customize /data/georgia-latest.osrm
+          sudo chown -R "$(id -u):$(id -g)" .   # files are written by root inside the container
+          test -s georgia-latest.osrm.fileIndex
           rm georgia-latest.osm.pbf
           tar -cf - georgia-latest.osrm* | xz -T1 > ../osrm-georgia.tar.xz
       - uses: actions/upload-artifact@v4

@@ -2,6 +2,15 @@
 {$DOMAIN} {
 	encode zstd gzip
 
+	# Road route preview for the map: only OSRM's driving /route endpoint is exposed.
+	handle_path /osrm/* {
+		@route path /route/v1/driving/*
+		handle @route {
+			reverse_proxy osrm:5000
+		}
+		respond 404
+	}
+
 	handle_path /app/* {
 		root * /srv/webapp
 		file_server

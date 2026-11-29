@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="map"></div>
@@ -18,14 +18,15 @@
       <button data-role="via" data-i18n="via">Stop</button>
       <button data-role="to" data-i18n="to">Drop-off</button>
     </div>
-    <p id="hint" data-i18n="hint">Tap the map to place the point.</p>
+    <p id="hint" data-i18n="hint">Tap the map to place the point. Tap again or drag the pin to move it.</p>
     <div id="radius-row" hidden>
       <label for="radius"><span data-i18n="radius">Area</span>: <b id="radius-value"></b></label>
       <input id="radius" type="range" min="0" max="7" step="1" value="2">
     </div>
     <ol id="points"></ol>
+    <p id="route-info"></p>
   </div>
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
+  <script src="i18n.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

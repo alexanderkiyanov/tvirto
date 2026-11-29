@@ -37,7 +37,6 @@ class Wizard(StatesGroup):
     day = State()
     mode = State()
     extras = State()
-    phone = State()
     confirm = State()
 
 
@@ -229,9 +228,7 @@ async def on_mode(cb: CallbackQuery, callback_data: keyboards.ModeCb, state: FSM
 
 
 @router.callback_query(Wizard.extras, keyboards.ExtraCb.filter())
-async def on_extras(
-    cb: CallbackQuery, callback_data: keyboards.ExtraCb, state: FSMContext, pool: Pool
-) -> None:
+async def on_extras(cb: CallbackQuery, callback_data: keyboards.ExtraCb, state: FSMContext) -> None:
     await cb.answer()
     data = await state.get_data()
     if callback_data.key in ("loaders", "no_elevator"):
@@ -241,28 +238,9 @@ async def on_extras(
             reply_markup=keyboards.extras(data["loaders"], data["no_elevator"])
         )
         return
-    if await db.get_phone(pool, cb.from_user.id) is None:
-        await state.set_state(Wizard.phone)
-        await cb.message.answer(
-            _(
-                "Carriers need a way to reach you. "
-                "Your number is shown only to the carrier you accept."
-            ),
-            reply_markup=keyboards.share_phone(),
-        )
-        return
+    # Phone is not required: users are identified by Telegram id; contacts are exchanged
+    # as Telegram links after an offer is accepted.
     await show_summary(cb.message, state)
-
-
-@router.message(Wizard.phone, F.contact)
-async def on_phone(message: Message, state: FSMContext, pool: Pool) -> None:
-    contact = message.contact
-    if contact.user_id != message.from_user.id:
-        await message.answer(_("Please share your own number with the button."))
-        return
-    await db.set_phone(pool, message.from_user.id, contact.phone_number)
-    await message.answer(_("Thanks!"), reply_markup=ReplyKeyboardRemove())
-    await show_summary(message, state)
 
 
 # --- summary & publish -------------------------------------------------------------------

@@ -9,6 +9,8 @@
   const RADII_M = [200, 500, 1000, 2000, 3000, 5000, 10000, 25000];
   const MAX_VIA = 3;
   const COLORS = { from: "#2e7d32", via: "#f9a825", to: "#c62828" };
+  // Road route preview via the server's OSRM (only /route is proxied, see deploy/Caddyfile).
+  const OSRM = new URL("../osrm/route/v1/driving/", location.href).href;
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
@@ -56,10 +58,14 @@
     },
   });
 
-  // points: [{role, lat, lon, radiusIdx}], kept ordered: from, via..., to
+  // points: [{role, lat, lon, radiusIdx, marker}], shown ordered: from, via..., to
   let points = [];
   let role = "from";
   let selected = null;
+  let roadLine = null; // GeoJSON LineString from OSRM, or null -> straight dashed fallback
+  let roadInfo = "";
+  let routeSeq = 0;
+  let routeTimer = null;
 
   function ordered() {
     const f = points.filter((p) => p.role === "from");
@@ -89,8 +95,11 @@
     if (list.length > 1) {
       features.push({
         type: "Feature",
-        properties: { color: "#555555", line: true },
-        geometry: { type: "LineString", coordinates: list.map((p) => [p.lon, p.lat]) },
+        properties: { color: roadLine ? "#1565c0" : "#777777", line: true, road: !!roadLine },
+        geometry: roadLine || {
+          type: "LineString",
+          coordinates: list.map((p) => [p.lon, p.lat]),
+        },
       });
     }
     return { type: "FeatureCollection", features };
@@ -100,28 +109,90 @@
     return m >= 1000 ? "±" + m / 1000 + " km" : "±" + m + " m";
   }
 
-  function render() {
+  function scheduleRoute() {
+    clearTimeout(routeTimer);
+    roadLine = null;
+    roadInfo = "";
+    const list = ordered();
+    if (list.length < 2) return;
+    routeTimer = setTimeout(async () => {
+      const seq = ++routeSeq;
+      const coords = list.map((p) => p.lon.toFixed(6) + "," + p.lat.toFixed(6)).join(";");
+      try {
+        const r = await fetch(OSRM + coords + "?overview=full&geometries=geojson");
+        const d = await r.json();
+        if (seq !== routeSeq || d.code !== "Ok") return;
+        const best = d.routes[0];
+        roadLine = best.geometry;
+        const min = Math.round(best.duration / 60);
+        roadInfo = Math.round(best.distance / 1000) + " km · " +
+          Math.floor(min / 60) + " h " + (min % 60) + " min";
+        render(false);
+      } catch {
+        /* keep the straight-line fallback */
+      }
+    }, 300);
+  }
+
+  function select(p) {
+    selected = p;
+    render(false);
+  }
+
+  function remove(p) {
+    p.marker.remove();
+    points = points.filter((x) => x !== p);
+    if (selected === p) selected = null;
+    render(true);
+  }
+
+  function addMarker(p) {
+    const el = document.createElement("div");
+    el.className = "pin";
+    el.style.background = COLORS[p.role];
+    el.addEventListener("click", (e) => { e.stopPropagation(); select(p); });
+    p.marker = new maplibregl.Marker({ element: el, draggable: true })
+      .setLngLat([p.lon, p.lat])
+      .addTo(map);
+    p.marker.on("dragend", () => {
+      const ll = p.marker.getLngLat();
+      p.lat = ll.lat;
+      p.lon = ll.lng;
+      selected = p;
+      render(true);
+    });
+  }
+
+  // routeChanged: points moved/added/removed -> recompute the road route
+  function render(routeChanged) {
+    if (routeChanged) scheduleRoute();
     const src = map.getSource("sel");
     if (src) src.setData(geojson());
+
+    points.forEach((p) => p.marker.getElement().classList.toggle("selected", p === selected));
 
     const ol = document.getElementById("points");
     ol.innerHTML = "";
     ordered().forEach((p) => {
       const li = document.createElement("li");
-      li.textContent = t(p.role) + " " + fmtRadius(RADII_M[p.radiusIdx]);
-      li.style.fontWeight = p === selected ? "600" : "400";
-      li.onclick = () => { selected = p; render(); };
+      li.className = p === selected ? "selected" : "";
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = COLORS[p.role];
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = t(p.role) + " " + fmtRadius(RADII_M[p.radiusIdx]);
       const rm = document.createElement("button");
-      rm.textContent = t("remove");
-      rm.onclick = (e) => {
-        e.stopPropagation();
-        points = points.filter((x) => x !== p);
-        if (selected === p) selected = null;
-        render();
-      };
-      li.appendChild(rm);
+      rm.className = "remove";
+      rm.setAttribute("aria-label", t("remove"));
+      rm.textContent = "✕";
+      rm.onclick = (e) => { e.stopPropagation(); remove(p); };
+      li.append(dot, label, rm);
+      li.onclick = () => select(p);
       ol.appendChild(li);
     });
+
+    document.getElementById("route-info").textContent = roadInfo;
 
     const row = document.getElementById("radius-row");
     row.hidden = !selected;
@@ -141,21 +212,37 @@
       paint: { "fill-color": ["get", "color"], "fill-opacity": 0.25 } });
     map.addLayer({ id: "sel-outline", type: "line", source: "sel", filter: ["!has", "line"],
       paint: { "line-color": ["get", "color"], "line-width": 2 } });
-    map.addLayer({ id: "sel-route", type: "line", source: "sel", filter: ["has", "line"],
+    map.addLayer({ id: "sel-road", type: "line", source: "sel",
+      filter: ["all", ["has", "line"], ["==", ["get", "road"], true]],
+      paint: { "line-color": ["get", "color"], "line-width": 4, "line-opacity": 0.8 } });
+    map.addLayer({ id: "sel-straight", type: "line", source: "sel",
+      filter: ["all", ["has", "line"], ["==", ["get", "road"], false]],
       paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [2, 2] } });
   });
 
   map.on("click", (e) => {
-    const p = { role, lat: e.lngLat.lat, lon: e.lngLat.lng, radiusIdx: 2 };
-    if (role === "via") {
-      if (points.filter((x) => x.role === "via").length >= MAX_VIA) return;
-      points.push(p);
-    } else {
-      points = points.filter((x) => x.role !== role);
-      points.push(p);
+    const lat = e.lngLat.lat;
+    const lon = e.lngLat.lng;
+    // Pickup / drop-off: tapping again moves the existing point.
+    if (role !== "via") {
+      const existing = points.find((x) => x.role === role);
+      if (existing) {
+        existing.lat = lat;
+        existing.lon = lon;
+        existing.marker.setLngLat([lon, lat]);
+        select(existing);
+        render(true);
+        return;
+      }
+    } else if (points.filter((x) => x.role === "via").length >= MAX_VIA) {
+      tg.showAlert(t("max_via"));
+      return;
     }
+    const p = { role, lat, lon, radiusIdx: 2 };
+    addMarker(p);
+    points.push(p);
     selected = p;
-    render();
+    render(true);
   });
 
   document.querySelectorAll("#roles button").forEach((b) => {
@@ -168,7 +255,7 @@
   document.getElementById("radius").oninput = (e) => {
     if (!selected) return;
     selected.radiusIdx = Number(e.target.value);
-    render();
+    render(false);
   };
 
   tg.MainButton.onClick(() => {
@@ -189,5 +276,5 @@
     tg.sendData(JSON.stringify(payload));
   });
 
-  render();
+  render(false);
 })();

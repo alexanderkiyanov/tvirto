@@ -11,6 +11,8 @@ from tvirto import db, handlers
 from tvirto.config import get_settings
 from tvirto.i18n import setup_i18n
 
+DRAFT_TTL_S = 24 * 3600
+
 
 async def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -26,7 +28,11 @@ async def main() -> None:
         session=session,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
-    dp = Dispatcher(storage=RedisStorage.from_url(settings.redis_url))
+    # Unfinished drafts expire 24 h after the last action.
+    storage = RedisStorage.from_url(
+        settings.redis_url, state_ttl=DRAFT_TTL_S, data_ttl=DRAFT_TTL_S
+    )
+    dp = Dispatcher(storage=storage)
     dp["pool"] = pool
     dp["settings"] = settings
     setup_i18n(settings.locales).setup(dp)

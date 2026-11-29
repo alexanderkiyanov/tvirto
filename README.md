@@ -31,6 +31,9 @@ An LLM may be added later only as an escalation path for unusual requests.
 
 There is no Node.js and no frontend build step: the browser parts are static files.
 The Mini App returns data to the bot with `Telegram.WebApp.sendData()`, so there is no HTTP API.
+For the road preview, Caddy exposes only OSRM's `/route/v1/driving` endpoint at `/osrm/`.
+
+Users are identified by Telegram id only; the bot does not ask for phone numbers.
 
 ## Layout
 
@@ -88,6 +91,7 @@ Translations must be reviewed by a native speaker before they are enabled.
 - [x] Client request wizard, map Mini App, schema, catalog, site skeleton, CI
 - [ ] Carrier onboarding (invite link, profile, admin approval) and trips
 - [ ] Matching (PostGIS corridor) and notifications to carriers
-- [ ] Offers, acceptance, contact exchange
+- [ ] Offers, acceptance, contact exchange (Telegram links: `t.me/<username>` or
+      `tg://user?id=`; carriers must have a username; phone is optional, never required)
 - [ ] "Did it happen?" confirmation and ratings
 - [ ] Admin commands (approve/block, complaints, daily stats)

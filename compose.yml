@@ -36,7 +36,11 @@ services:
 
   osrm:
     image: ghcr.io/project-osrm/osrm-backend:v5.27.1
-    command: ["osrm-routed", "--algorithm", "mld", "/data/georgia-latest.osrm"]
+    # Exposed (route only) to the map via Caddy, so keep request sizes small.
+    command: ["osrm-routed", "--algorithm", "mld", "--max-viaroute-size", "10",
+              "--max-trip-size", "1", "--max-table-size", "1", "--max-matching-size", "1",
+              "--max-nearest-size", "1", "--max-alternatives", "0",
+              "/data/georgia-latest.osrm"]
     volumes:
       - ./data/osrm:/data:ro      # unpacked from the geodata workflow artifact
     restart: unless-stopped

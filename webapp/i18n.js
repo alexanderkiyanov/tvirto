@@ -4,11 +4,12 @@ window.TVIRTO_STRINGS = {
     from: "Pickup",
     via: "Stop",
     to: "Drop-off",
-    hint: "Tap the map to place the point.",
+    hint: "Tap the map to place the point. Tap again or drag the pin to move it.",
     radius: "Area",
     done: "Done",
     remove: "remove",
     need_both: "Set pickup and drop-off first.",
+    max_via: "At most 3 stops.",
   },
 };
 

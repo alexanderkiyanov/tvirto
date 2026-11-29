@@ -142,14 +142,6 @@ def open_map(webapp_url: str) -> ReplyKeyboardMarkup:
     )
 
 
-def share_phone() -> ReplyKeyboardMarkup:
-    return ReplyKeyboardMarkup(
-        keyboard=[[KeyboardButton(text=_("📱 Share my phone number"), request_contact=True)]],
-        resize_keyboard=True,
-        one_time_keyboard=True,
-    )
-
-
 def day_choice() -> InlineKeyboardMarkup:
     b = InlineKeyboardBuilder()
     b.button(text=_("Today"), callback_data=DayCb(value="today"))

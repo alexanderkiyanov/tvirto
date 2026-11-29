@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tvirto — cargo on the way</title>
+  <meta name="description" content="Tvirto connects people who need to move something with drivers already going that way in Georgia.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong class="logo">Tvirto</strong>
+    <!-- Language switcher: languages are listed in i18n/languages.json -->
+    <select id="lang" aria-label="Language"></select>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero_title">Your cargo, on a driver's way</h1>
+      <p data-i18n="hero_text">Tvirto connects people who need to move something with drivers who are already going that way in Georgia.</p>
+      <a class="cta" id="bot-link" href="https://t.me/tvirtobot" data-i18n="cta">Open @tvirtobot in Telegram</a>
+    </section>
+
+    <section>
+      <h2 data-i18n="how_title">How it works</h2>
+      <ol>
+        <li data-i18n="how_1">Tell the bot what to move and mark the areas on the map.</li>
+        <li data-i18n="how_2">Verified carriers driving that way send you their prices.</li>
+        <li data-i18n="how_3">You pick one — only then you both get each other's contacts.</li>
+      </ol>
+    </section>
+
+    <section class="trust">
+      <h2 data-i18n="trust_title">Safety</h2>
+      <ul>
+        <li data-i18n="trust_1">Tvirto is free for clients and never takes money for transport.</li>
+        <li data-i18n="trust_2">We never ask for prepayment, card details or login codes. Anyone who does is not us.</li>
+        <li data-i18n="trust_3">Our only official bot is @tvirtobot. Check the username before you write.</li>
+        <li data-i18n="trust_4">Carriers join by invitation and are approved manually.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="who_title">Who we are</h2>
+      <!-- TODO: owner's Georgian individual entrepreneur details (name, ID) and public contact. -->
+      <p data-i18n="who_text">Tvirto is operated by an individual entrepreneur registered in Georgia.</p>
+      <p id="legal"></p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="privacy.html" data-i18n="privacy">Privacy policy</a>
+  </footer>
+  <script src="i18n.js"></script>
+</body>
+</html>

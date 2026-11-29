@@ -1,0 +1,61 @@
+# Production/test stack. Images come from GHCR (built by CI); nothing is built on the server.
+# Docker on the host binds published ports to 127.0.0.1 by default, so public ports are explicit.
+name: tvirto
+
+services:
+  bot:
+    image: ghcr.io/alexanderkiyanov/tvirto-bot:${TVIRTO_TAG:-latest}
+    env_file: .env
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # SOCKS tunnel on the temporary RU host
+
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: tvirto
+      POSTGRES_USER: tvirto
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tvirto -d tvirto"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+    command: ["osrm-routed", "--algorithm", "mld", "/data/georgia-latest.osrm"]
+    volumes:
+      - ./data/osrm:/data:ro      # unpacked from the geodata workflow artifact
+    restart: unless-stopped
+
+  web:
+    image: caddy:2.9-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?set in .env}
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - ./webapp:/srv/webapp:ro   # webapp/tiles/georgia.pmtiles comes from the geodata workflow
+      - caddydata:/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  caddydata:

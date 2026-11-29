@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Tvirto — route</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <div id="panel">
+    <div id="roles" role="tablist">
+      <button data-role="from" class="active" data-i18n="from">Pickup</button>
+      <button data-role="via" data-i18n="via">Stop</button>
+      <button data-role="to" data-i18n="to">Drop-off</button>
+    </div>
+    <p id="hint" data-i18n="hint">Tap the map to place the point.</p>
+    <div id="radius-row" hidden>
+      <label for="radius"><span data-i18n="radius">Area</span>: <b id="radius-value"></b></label>
+      <input id="radius" type="range" min="0" max="7" step="1" value="2">
+    </div>
+    <ol id="points"></ol>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

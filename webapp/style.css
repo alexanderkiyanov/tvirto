@@ -1,0 +1,24 @@
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #1d1d1f);
+  --hint: var(--tg-theme-hint-color, #8e8e93);
+  --accent: var(--tg-theme-button-color, #2481cc);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --panel: var(--tg-theme-secondary-bg-color, #f2f2f7);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display: flex; flex-direction: column; }
+#map { flex: 1; min-height: 55vh; }
+#panel { background: var(--panel); padding: 10px 16px 16px; }
+#roles { display: flex; gap: 6px; }
+#roles button { flex: 1; padding: 8px; border: 1px solid var(--accent); border-radius: 8px;
+  background: transparent; color: var(--accent); font: inherit; }
+#roles button.active { background: var(--accent); color: var(--accent-text); }
+#hint { color: var(--hint); margin: 8px 0; }
+#radius-row { display: flex; flex-direction: column; gap: 4px; }
+#radius { width: 100%; }
+#points { margin: 8px 0 0; padding-left: 20px; }
+#points li { margin: 4px 0; }
+#points button { margin-left: 8px; border: 0; background: none; color: var(--hint); font: inherit; }

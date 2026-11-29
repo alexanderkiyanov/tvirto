@@ -1,0 +1,57 @@
+# Builds routing data (OSRM) and map tiles (PMTiles) for Georgia. Run manually; the server
+# downloads the artifacts. Nothing heavy runs on the server itself.
+name: geodata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OSRM_IMAGE: ghcr.io/project-osrm/osrm-backend:v5.27.1
+  PBF_URL: https://download.geofabrik.de/europe/georgia-latest.osm.pbf
+  PMTILES_VERSION: "1.22.3"
+  # lon_min,lat_min,lon_max,lat_max — same box as src/tvirto/route_payload.py
+  BBOX: "39.8,41.0,46.8,43.7"
+
+jobs:
+  osrm:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: download OSM extract
+        run: |
+          mkdir -p osrm && cd osrm
+          curl -fsSLO "$PBF_URL"
+          curl -fsSL "$PBF_URL.md5" | md5sum -c -
+      - name: build MLD graph
+        run: |
+          cd osrm
+          docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-extract -p /opt/car.lua /data/georgia-latest.osm.pbf
+          docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-partition /data/georgia-latest.osrm
+          docker run --rm -v "$PWD:/data" "$OSRM_IMAGE" osrm-customize /data/georgia-latest.osrm
+          rm georgia-latest.osm.pbf
+          tar -cf - georgia-latest.osrm* | xz -T1 > ../osrm-georgia.tar.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osrm-georgia
+          path: osrm-georgia.tar.xz
+          retention-days: 90
+
+  tiles:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: install pmtiles CLI
+        run: |
+          curl -fsSL "https://github.com/protomaps/go-pmtiles/releases/download/v${PMTILES_VERSION}/go-pmtiles_${PMTILES_VERSION}_Linux_x86_64.tar.gz" | tar -xz pmtiles
+      - name: extract Georgia from the latest Protomaps daily build
+        run: |
+          BUILD=$(curl -fsSL https://build-metadata.protomaps.dev/builds.json | jq -r '.[-1].key')
+          echo "build: $BUILD"
+          ./pmtiles extract "https://build.protomaps.com/$BUILD" georgia.pmtiles --bbox="$BBOX" --maxzoom=15
+          ls -lh georgia.pmtiles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiles-georgia
+          path: georgia.pmtiles
+          retention-days: 90

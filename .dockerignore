@@ -1,0 +1,13 @@
+.git
+.github
+.env
+*.env
+data/osrm
+*.pmtiles
+*.osm.pbf
+webapp
+site
+deploy
+tests
+__pycache__
+.venv
